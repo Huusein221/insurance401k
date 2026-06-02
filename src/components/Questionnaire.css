@@ -1,0 +1,355 @@
+/* ─── Card ─── */
+.q-card {
+  width: 100%;
+  max-width: 440px;
+  background: oklch(99% 0.003 60);
+  border: 1px solid oklch(90% 0.006 62);
+  border-radius: 18px;
+  padding: 36px 40px 32px;
+  position: relative;
+  box-shadow:
+    0 1px 4px oklch(18% 0.01 60 / 0.04),
+    0 8px 24px oklch(18% 0.01 60 / 0.07);
+}
+
+/* ─── Progress ─── */
+.q-progress {
+  margin-bottom: 32px;
+}
+
+.q-step-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: oklch(44% 0.01 60);
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+
+.q-track {
+  width: 100%;
+  height: 3px;
+  background: oklch(90% 0.006 62);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.q-fill {
+  height: 100%;
+  background: oklch(68% 0.14 60);
+  border-radius: 999px;
+  transition: width 380ms cubic-bezier(0.25, 0, 0, 1);
+}
+
+/* ─── Step animation ─── */
+.q-step {
+  min-height: 180px;
+}
+
+.q-step-forward {
+  animation: stepInR 200ms cubic-bezier(0.25, 0, 0, 1) both;
+}
+
+.q-step-backward {
+  animation: stepInL 200ms cubic-bezier(0.25, 0, 0, 1) both;
+}
+
+@keyframes stepInR {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes stepInL {
+  from { transform: translateX(-20px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+/* ─── Body layout ─── */
+.q-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.q-question {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: oklch(18% 0.01 60);
+}
+
+/* ─── Choices ─── */
+.q-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.q-choice {
+  display: block;
+  width: 100%;
+  padding: 13px 18px;
+  text-align: left;
+  border: 1.5px solid oklch(90% 0.006 62);
+  border-radius: 10px;
+  background: oklch(99% 0.003 60);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: oklch(22% 0.01 60);
+  cursor: pointer;
+  transition:
+    border-color 140ms,
+    background 140ms,
+    color 140ms;
+}
+
+.q-choice:hover:not(:disabled) {
+  border-color: oklch(78% 0.09 64);
+  background: oklch(96% 0.018 67);
+}
+
+.q-choice-flash,
+.q-choice-flash:hover {
+  border-color: oklch(68% 0.14 60) !important;
+  background: oklch(68% 0.14 60) !important;
+  color: oklch(14% 0.012 55) !important;
+  transition: none !important;
+}
+
+.q-choice-saved {
+  border-color: oklch(80% 0.09 64);
+  background: oklch(95.5% 0.018 67);
+}
+
+.q-choice:focus-visible {
+  outline: 2px solid oklch(68% 0.14 60);
+  outline-offset: 2px;
+}
+
+/* ─── Text input ─── */
+.q-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.q-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid oklch(90% 0.006 62);
+  border-radius: 10px;
+  background: oklch(99% 0.003 60);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: oklch(18% 0.01 60);
+  transition: border-color 140ms, box-shadow 140ms;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.q-input::placeholder {
+  color: oklch(70% 0.005 60);
+  font-weight: 400;
+}
+
+.q-input:focus {
+  outline: none;
+  border-color: oklch(68% 0.14 60);
+  box-shadow: 0 0 0 3.5px oklch(68% 0.14 60 / 0.14);
+}
+
+.q-input-err {
+  border-color: oklch(52% 0.18 22) !important;
+}
+
+.q-input-err:focus {
+  box-shadow: 0 0 0 3.5px oklch(52% 0.18 22 / 0.14) !important;
+}
+
+.q-error {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: oklch(48% 0.18 22);
+  line-height: 1.4;
+}
+
+/* ─── Button ─── */
+.q-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 22px;
+  background: oklch(18% 0.01 60);
+  color: oklch(97% 0.003 60);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  align-self: flex-start;
+  transition:
+    transform 130ms cubic-bezier(0.25, 0, 0, 1),
+    box-shadow 130ms cubic-bezier(0.25, 0, 0, 1),
+    opacity 130ms;
+}
+
+.q-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px oklch(18% 0.01 60 / 0.22);
+}
+
+.q-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.q-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.q-btn:focus-visible {
+  outline: 2px solid oklch(68% 0.14 60);
+  outline-offset: 3px;
+}
+
+.q-btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ─── Form grid ─── */
+.q-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.q-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.q-label > span {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: oklch(44% 0.01 60);
+  letter-spacing: 0.01em;
+}
+
+.q-label-full {
+  grid-column: 1 / -1;
+}
+
+/* ─── Spinner ─── */
+.q-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid oklch(97% 0.003 60 / 0.28);
+  border-top-color: oklch(97% 0.003 60);
+  border-radius: 50%;
+  animation: spin 560ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Disclaimer ─── */
+.q-disclaimer {
+  font-size: 0.75rem;
+  color: oklch(60% 0.008 60);
+  line-height: 1.55;
+  margin-top: -6px;
+}
+
+/* ─── Back button ─── */
+.q-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 22px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: oklch(52% 0.01 60);
+  cursor: pointer;
+  transition: color 130ms;
+  padding: 4px 0;
+}
+
+.q-back:hover {
+  color: oklch(22% 0.01 60);
+}
+
+.q-back:focus-visible {
+  outline: 2px solid oklch(68% 0.14 60);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Thank you ─── */
+.q-thankyou {
+  animation: fadeUp 300ms cubic-bezier(0.25, 0, 0, 1) both;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding-block: 8px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.q-check {
+  color: oklch(68% 0.14 60);
+}
+
+.q-ty-heading {
+  font-size: clamp(1.375rem, 3vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: oklch(18% 0.01 60);
+  line-height: 1.2;
+}
+
+.q-ty-body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: oklch(38% 0.01 60);
+}
+
+.q-ty-detail {
+  font-size: 0.875rem;
+  color: oklch(52% 0.01 60);
+}
+
+.q-ty-detail strong {
+  font-weight: 600;
+  color: oklch(28% 0.01 60);
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 480px) {
+  .q-card {
+    padding: 28px 22px 26px;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .q-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .q-label-full {
+    grid-column: 1;
+  }
+}
